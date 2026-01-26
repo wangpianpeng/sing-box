@@ -159,20 +159,21 @@ install_pkg() {
 download() {
     case $1 in
     core)
-        [[ ! $is_core_ver ]] && is_core_ver=$(_wget -qO- "https://api.github.com/repos/${is_core_repo}/releases/latest?v=$RANDOM" | grep tag_name | grep -E -o 'v([0-9.]+)')
-        [[ $is_core_ver ]] && link="https://github.com/${is_core_repo}/releases/download/${is_core_ver}/${is_core}-${is_core_ver:1}-linux-${is_arch}.tar.gz"
+        # 固定使用指定版本，不再从GitHub API获取最新版本
+        is_core_ver=v1.12.17
+        link="https://raw.githubusercontent.com/wangpianpeng/sing-box/refs/heads/main/download/sing-box-1.12.17-linux-${is_arch}.tar.gz"
         name=$is_core_name
         tmpfile=$tmpcore
         is_ok=$is_core_ok
         ;;
     sh)
-        link=https://github.com/${is_sh_repo}/releases/latest/download/code.tar.gz
+        link=https://raw.githubusercontent.com/wangpianpeng/sing-box/refs/heads/main/download/code.tar.gz
         name="$is_core_name 脚本"
         tmpfile=$tmpsh
         is_ok=$is_sh_ok
         ;;
     jq)
-        link=https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-$is_arch
+        link=https://raw.githubusercontent.com/wangpianpeng/sing-box/refs/heads/main/download/jq-linux-${is_arch}
         name="jq"
         tmpfile=$tmpjq
         is_ok=$is_jq_ok
