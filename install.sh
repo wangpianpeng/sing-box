@@ -310,7 +310,7 @@ main() {
     # show welcome msg
     clear
     echo
-    echo "........... $is_core_name script by $author .........."
+    echo "====== 欢迎使用 sing-box 一键安装脚本 ======"
     echo
 
     # start installing...
